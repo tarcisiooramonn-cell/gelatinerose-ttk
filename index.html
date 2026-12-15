@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- ============ PIXEL TIKTOK ============ -->
-<!-- Les événements du quiz (QuizStep, QuizDone, QuizHesitate, ViewContent, QuizDecline) partent seuls dès que ttq existe. -->
+<!-- Les événements du quiz (QuizStep, QuizDone, QuizHesitate, ViewContent, QuizDecline) partent sans les réponses, seuls dès que ttq existe. -->
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -223,7 +223,7 @@ function choose(i, k, el) {
   const box = el.parentNode; box.classList.add("lock");
   box.querySelectorAll(".opt").forEach(b => { const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   state.answers[i] = k; wobble();
-  track("QuizStep", { step: i + 1, answer: k + 1 });
+  track("QuizStep", { step: i + 1 }); /* sans la réponse : aucune donnée de santé ne part vers les plateformes publicitaires */
   setTimeout(() => {
     if (i + 1 < QUESTIONS.length) return showQuestion(i + 1);
     state.done = true; persist(); track("QuizDone"); showOffer(false);
